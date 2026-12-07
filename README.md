@@ -3,13 +3,13 @@
 <!-- prettier-ignore -->
 [![PyPI version](https://img.shields.io/pypi/v/reductoai.svg?label=pypi%20(stable))](https://pypi.org/project/reductoai/)
 
-The Reducto Python library provides convenient access to the Reducto REST API from any Python 3.9+
+The Reducto Python library provides convenient access to the [Reducto](https://reducto.ai) REST API — the agentic document platform for [Parse](https://reducto.ai/parse), [Extract](https://reducto.ai/extract), [Split](https://reducto.ai/split), and [Edit](https://reducto.ai/edit) — from any Python 3.9+
 application. The library includes type definitions for all request params and response fields,
 and offers both synchronous and asynchronous clients powered by [httpx](https://github.com/encode/httpx).
 
 ## Documentation
 
-The REST API documentation can be found on [docs.reductoai.com](https://docs.reductoai.com). The full API of this library can be found in [api.md](api.md).
+The REST API documentation can be found on [docs.reducto.ai](https://docs.reducto.ai). The full API of this library can be found in [api.md](api.md). Get an API key at [studio.reducto.ai](https://studio.reducto.ai).
 
 ## Installation
 
@@ -472,7 +472,7 @@ This package generally follows [SemVer](https://semver.org/spec/v2.0.0.html) con
 
 We take backwards-compatibility seriously and work hard to ensure you can rely on a smooth upgrade experience.
 
-We are keen for your feedback; please open an [issue](https://www.github.com/reductoai/reducto-python-sdk/issues) with questions, bugs, or suggestions.
+We are keen for your feedback; please open an [issue](https://github.com/reductoai/reducto-python-sdk/issues) with questions, bugs, or suggestions.
 
 ### Determining the installed version
 
