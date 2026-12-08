@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.28.0 (2026-12-08)
+
+Full Changelog: [v0.27.0...v0.28.0](https://github.com/reductoai/reducto-python-sdk/compare/v0.27.0...v0.28.0)
+
+### Features
+
+* **parse:** `settings.model` accepts `"r-1-latest"` and `"r-1-mini-latest"`, which opt in to the newest R-1 checkpoints before they become the stable `r-1` / `r-1-mini` ([1b9b949](https://github.com/reductoai/reducto-python-sdk/commit/1b9b949))
+* **parse:** add `settings.auto_route`. With `model="r-1-mini"`, hard pages (charts, difficult handwriting, very complex tables) route to `r-1`. Hosted only, defaults to `False` ([1b9b949](https://github.com/reductoai/reducto-python-sdk/commit/1b9b949))
+* **edit:** `EditResponse.warnings`, and form widgets include `filled` ([1b9b949](https://github.com/reductoai/reducto-python-sdk/commit/1b9b949))
+* **usage:** `extract_model` can be `"Deep Extract v4c"` ([1b9b949](https://github.com/reductoai/reducto-python-sdk/commit/1b9b949))
+
 ## 0.27.0 (2026-11-14)
 
 Full Changelog: [v0.26.0...v0.27.0](https://github.com/reductoai/reducto-python-sdk/compare/v0.26.0...v0.27.0)
