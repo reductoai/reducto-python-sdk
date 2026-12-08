@@ -24,6 +24,13 @@ class EditWidgetParam(TypedDict, total=False):
     If False, the widget will be created but intentionally left unfilled.
     """
 
+    filled: Optional[bool]
+    """Response only.
+
+    True if Reducto wrote a value to this widget, False if it was left empty.
+    Ignored in requests.
+    """
+
     font_size: Optional[float]
     """Font size in points for this specific field.
 

@@ -39,6 +39,14 @@ class TenantThrottling(TypedDict, total=False):
 
 
 class SettingsParam(TypedDict, total=False):
+    auto_route: bool
+    """
+    With `model: 'r-1-mini'`, route pages that R-1 mini's router scores as hard
+    (charts, difficult handwriting, very complex tables) to `r-1`, and run the job
+    on `r-1` when the org is at its R-1 mini concurrency limit. Hosted only.
+    Defaults to False.
+    """
+
     document_password: Optional[str]
     """Password to decrypt password-protected documents."""
 
@@ -75,12 +83,14 @@ class SettingsParam(TypedDict, total=False):
     hybrid_vpc: HybridVpc
     """Hybrid VPC request-scoped settings."""
 
-    model: Optional[Literal["r-1", "r-1-mini", "legacy"]]
+    model: Optional[Literal["r-1", "r-1-mini", "r-1-latest", "r-1-mini-latest", "legacy"]]
     """The parse model used for the request.
 
-    Setting `r-1` will use Reducto's latest flagship Parse model. `r-1-mini` is a
-    lower-cost R-1 model that does not accept spreadsheets. `legacy` pins the
-    previous parsing pipeline.
+    `r-1` is the stable flagship model, updated about every 2 to 3 months.
+    `r-1-mini` is a lower-cost R-1 model. `r-1-latest` and `r-1-mini-latest` opt
+    in to the newest R-1 checkpoints before they promote to the stable models.
+    `r-1-mini` and `r-1-mini-latest` do not accept spreadsheets. `legacy` pins
+    the previous parsing pipeline. Defaults to `r-1`.
     """
 
     ocr_system: Literal["standard", "legacy"]

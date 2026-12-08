@@ -7,7 +7,7 @@ __all__ = ["ExtractUsage", "UsageBreakdown"]
 
 
 class UsageBreakdown(BaseModel):
-    extract_model: Literal["Extract", "Deep Extract"]
+    extract_model: Literal["Extract", "Deep Extract", "Deep Extract v4c"]
 
     charts: Optional[int] = None
 

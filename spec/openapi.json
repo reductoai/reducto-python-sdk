@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Reducto API",
-    "version": "v1.12.22-181-g8a8d2b94e9b2"
+    "version": "v1.12.27-32-gdcc0102b87da-cg"
   },
   "servers": [
     {
@@ -1508,7 +1508,7 @@
           "credits": {
             "type": "number",
             "title": "Credits",
-            "default": 4.0
+            "default": 4
           }
         },
         "type": "object",
@@ -2226,8 +2226,8 @@
             "anyOf": [
               {
                 "type": "number",
-                "maximum": 72.0,
-                "minimum": 1.0
+                "maximum": 72,
+                "minimum": 1
               },
               {
                 "type": "null"
@@ -2319,6 +2319,21 @@
               }
             ],
             "description": "Usage information for the edit operation, including number of pages and credits charged."
+          },
+          "warnings": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Warnings",
+            "description": "Warnings about the edit, for example when no form fields were filled."
           }
         },
         "type": "object",
@@ -2400,8 +2415,8 @@
             "anyOf": [
               {
                 "type": "number",
-                "maximum": 72.0,
-                "minimum": 1.0
+                "maximum": 72,
+                "minimum": 1
               },
               {
                 "type": "null"
@@ -2409,6 +2424,18 @@
             ],
             "title": "Font Size",
             "description": "Font size in points for this specific field. Takes priority over the global font_size in EditOptions. If not set, falls back to the global font_size, then to auto-calculated sizing."
+          },
+          "filled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filled",
+            "description": "Response only. True if Reducto wrote a value to this widget, False if it was left empty. Ignored in requests."
           }
         },
         "type": "object",
@@ -3020,7 +3047,8 @@
             "type": "string",
             "enum": [
               "Extract",
-              "Deep Extract"
+              "Deep Extract",
+              "Deep Extract v4c"
             ],
             "title": "Extract Model"
           },
@@ -3140,7 +3168,7 @@
             },
             "type": "array",
             "title": "Include",
-            "description": "For legacy Parse, the formatting details to include in the output. r-1 handles highlights, signatures, and watermarks natively and ignores those values.",
+            "description": "For legacy Parse, the formatting details to include in the output. r-1 always includes highlights, signatures, hyperlinks, and watermark removal, and ignores those values.",
             "default": []
           }
         },
@@ -3932,7 +3960,7 @@
           "legacy_parse_credits": {
             "type": "number",
             "title": "Legacy Parse Credits",
-            "default": 0.0
+            "default": 0
           },
           "ocr_pages": {
             "type": "integer",
@@ -4144,6 +4172,31 @@
       },
       "Settings": {
         "properties": {
+          "model": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "r-1",
+                  "r-1-mini",
+                  "r-1-latest",
+                  "r-1-mini-latest",
+                  "legacy"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model",
+            "description": "The parse model to use. 'r-1' is the full-featured flagship model, with the highest accuracy and lower latency. 'r-1-mini' gives high accuracy at low cost. 'r-1-latest' and 'r-1-mini-latest' opt in to the newest R-1 checkpoints before they promote to the stable track. Both models include agentic capabilities for complex documents. 'r-1-mini' and 'r-1-mini-latest' do not accept spreadsheets. 'legacy' is the previous parsing pipeline. Defaults to 'r-1'. Set this field to 'legacy' to use legacy Parse."
+          },
+          "auto_route": {
+            "type": "boolean",
+            "title": "Auto Route",
+            "description": "With settings.model='r-1-mini': route pages that R-1 mini's router scores as hard (charts, difficult handwriting, very complex tables) to 'r-1', and run the job on 'r-1' when the org is at its R-1 mini concurrency limit. Hosted only. Defaults to False.",
+            "default": false
+          },
           "ocr_system": {
             "type": "string",
             "enum": [
@@ -4151,7 +4204,7 @@
               "legacy"
             ],
             "title": "Ocr System",
-            "description": "The OCR system for legacy Parse. Standard is the best multilingual OCR system. Legacy supports Germanic languages and remains available for backwards compatibility. r-1 uses native full-page processing and ignores this setting. Defaults to standard.",
+            "description": "The OCR system for legacy Parse. Standard is the best multilingual OCR system. Legacy supports Germanic languages and remains available for backwards compatibility. r-1 ignores this setting. Defaults to standard.",
             "default": "standard"
           },
           "extraction_mode": {
@@ -4161,7 +4214,7 @@
               "hybrid"
             ],
             "title": "Extraction Mode",
-            "description": "The text extraction method for legacy Parse. OCR uses optical character recognition only. Hybrid combines OCR with embedded PDF text. r-1 uses native full-page processing and ignores this setting. Defaults to hybrid.",
+            "description": "The text extraction method for legacy Parse. OCR uses optical character recognition only. Hybrid combines OCR with embedded PDF text. r-1 ignores this setting. Defaults to hybrid.",
             "default": "hybrid"
           },
           "force_url_result": {
@@ -4216,8 +4269,8 @@
           },
           "embed_pdf_metadata_dpi": {
             "type": "integer",
-            "maximum": 250.0,
-            "minimum": 50.0,
+            "maximum": 250,
+            "minimum": 50,
             "title": "Embed Pdf Metadata Dpi",
             "description": "Render DPI used when rasterizing the source PDF before embedding the OCR text layer (only applies when ``embed_pdf_metadata`` is True). Lower values produce dramatically smaller output PDFs; higher values preserve more detail when zoomed past 200%. Defaults to 200 (good for on-screen viewing); raise toward the source scan DPI for crisper output. Min 50, max 250.",
             "default": 200
@@ -4298,30 +4351,10 @@
             "description": "Hybrid VPC request-scoped settings.",
             "default": {}
           },
-          "model": {
-            "anyOf": [
-              {
-                "type": "string",
-                "enum": [
-                  "r-1",
-                  "r-1-mini"
-                ]
-              },
-              {
-                "type": "string",
-                "const": "legacy"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Model",
-            "description": "The parse model to use. 'r-1' is the R-1 full-page parse model, which parses each page in a single generation. 'r-1-mini' is a smaller, faster R-1 model, billed at the R-1 Mini rate. Outside the AU region, a page that 'r-1-mini' cannot parse is parsed again with 'r-1'. 'r-1-mini' does not accept spreadsheets, and is not available on-prem. 'legacy' is the previous parsing pipeline. Defaults to 'legacy' unless your organization was created on the r-1 plan, in which case it defaults to 'r-1'."
-          },
           "return_citations": {
             "type": "boolean",
             "title": "Return Citations",
-            "description": "If True, locate every word of each text block on the page and return the per-word boxes in the block's `extra['word_citations']`. Each entry carries the word's `text`, its `char_start`/`char_end` span in that block's `content` (half-open, tags included), and a `bbox` covering that word on the page, in the same shape as the block's own `bbox` (including `page`). `bbox` is null when the word cannot be located on the page. Table blocks also get `extra['cell_citations']`: one entry per non-empty cell with its `text`, `row_idx` and `col_idx` (0-based lists of every row and column the cell spans, so a cell merged across rows 1 and 2 has `row_idx` `[1, 2]`), and a `bbox` framing the cell's words, null when none of them can be located. Requires the r-1 model. Not supported with formatting.merge_tables. Defaults to False.",
+            "description": "If True, locate every word of each text block on the page and return the per-word boxes in the block's `extra['word_citations']`. Each entry carries the word's `text`, its `char_start`/`char_end` span in that block's `content` (half-open, tags included), and a `bbox` covering that word on the page, in the same shape as the block's own `bbox` (including `page`). `bbox` is null when the word cannot be located on the page. Table blocks also get `extra['cell_citations']`: one entry per non-empty cell with its `text`, `row_idx` and `col_idx` (0-based lists of every row and column the cell spans, so a cell merged across rows 1 and 2 has `row_idx` `[1, 2]`), and a `bbox` framing the cell's words, null when none of them can be located. Requires r-1 or r-1 mini. Not supported with formatting.merge_tables. Defaults to False.",
             "default": false
           }
         },
@@ -4816,7 +4849,7 @@
             "anyOf": [
               {
                 "type": "integer",
-                "minimum": 1.0
+                "minimum": 1
               },
               {
                 "type": "null"
@@ -5080,8 +5113,8 @@
           },
           "max_share": {
             "type": "number",
-            "maximum": 1.0,
-            "exclusiveMinimum": 0.0,
+            "maximum": 1,
+            "exclusiveMinimum": 0,
             "title": "Max Share",
             "description": "Maximum fraction of your account's concurrency ceiling this tenant may use, between 0 (exclusive) and 1. Defaults to 0.5.",
             "default": 0.5

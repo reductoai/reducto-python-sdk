@@ -28,3 +28,6 @@ class EditResponse(BaseModel):
     Usage information for the edit operation, including number of pages and credits
     charged.
     """
+
+    warnings: Optional[List[str]] = None
+    """Warnings about the edit, for example when no form fields were filled."""
